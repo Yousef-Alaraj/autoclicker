@@ -60,13 +60,13 @@ int main() {
         bool current_escape_pressed =
             CGEventSourceKeyState(kCGEventSourceStateHIDSystemState, kVK_Escape);
         if (!previous_escape_pressed && current_escape_pressed) {
-            keep_running = false;
+            // keep_running = false;
         }
 
         previous_toggle_pressed = current_toggle_pressed;
         previous_escape_pressed = current_escape_pressed;
 
-        // std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
     worker.join();
 
